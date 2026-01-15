@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Smart Green Community{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <i class="fas fa-user-plus"></i>
+            <h1>Join Our Community</h1>
+            <p>Create your free account and start making a difference</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+            <div class="input-group">
+                <label for="username">Full Name</label>
+                <input type="text" id="username" name="username" required placeholder="John Doe">
+            </div>
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Create a password" minlength="6">
+            </div>
+            
+            <div class="input-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required placeholder="Repeat your password">
+            </div>
+            
+            <button type="submit" class="btn-calculate">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+        </form>
+        
+        <div class="auth-links">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Sign in here</a></p>
+            <p><a href="{{ url_for('index') }}">← Back to Home</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-page {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .auth-container {
+        width: 100%;
+        max-width: 500px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .auth-header i {
+        font-size: 3rem;
+        color: #228B22;
+        margin-bottom: 15px;
+    }
+    
+    .auth-header h1 {
+        color: #228B22;
+        margin-bottom: 10px;
+    }
+    
+    .auth-form .input-group {
+        margin-bottom: 20px;
+    }
+    
+    .auth-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #555;
+    }
+    
+    .auth-form input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+    
+    .btn-calculate {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        margin-top: 10px;
+        background: #228B22;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    
+    .auth-links {
+        text-align: center;
+        margin-top: 25px;
+        color: #666;
+    }
+    
+    .auth-links a {
+        color: #228B22;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Smart Green Community{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <div class="user-welcome">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>Welcome, {{ session.username }}! 🌱</h1>
+            <p>Keep up the great work for our planet!</p>
+        </div>
+        
+        <div class="score-display">
+            <h3>Your Eco Score</h3>
+            <div class="eco-score-large">{{ session.eco_score }}</div>
+            <p>Total points earned</p>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="challenges-section">
+            <h2><i class="fas fa-tasks"></i> Daily Challenges</h2>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>Use Reusable Bags</h3>
+                        <span class="challenge-points">+20</span>
+                    </div>
+                    <p>Skip plastic bags for a week</p>
+                    <button class="btn complete-btn">
+                        <i class="fas fa-check-circle"></i> Complete
+                    </button>
+                </div>
+                
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>5-minute Shower</h3>
+                        <span class="challenge-points">+15</span>
+                    </div>
+                    <p>Limit shower to 5 minutes today</p>
+                    <button class="btn complete-btn">
+                        <i class="fas fa-check-circle"></i> Complete
+                    </button>
+                </div>
+                
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>Meat-free Day</h3>
+                        <span class="challenge-points">+25</span>
+                    </div>
+                    <p>Go vegetarian for one day</p>
+                    <button class="btn complete-btn">
+                        <i class="fas fa-check-circle"></i> Complete
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-links">
+            <h2><i class="fas fa-link"></i> Quick Links</h2>
+            <div class="links-grid">
+                <a href="{{ url_for('index') }}#calculator" class="link-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Carbon Calculator</h3>
+                    <p>Calculate your footprint</p>
+                </a>
+                
+                <a href="{{ url_for('index') }}#guide" class="link-card">
+                    <i class="fas fa-recycle"></i>
+                    <h3>Recycling Guide</h3>
+                    <p>Learn proper disposal</p>
+                </a>
+                
+                <a href="{{ url_for('index') }}#community" class="link-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community Tips</h3>
+                    <p>Share and learn</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .dashboard-header {
+        background: linear-gradient(135deg, #228B22 0%, #1a6c1a 100%);
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    .user-welcome {
+        flex: 1;
+    }
+    
+    .user-avatar {
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 2.5rem;
+        color: #228B22;
+    }
+    
+    .user-welcome h1 {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .score-display {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2rem;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .eco-score-large {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #FFD700;
+        margin: 0.5rem 0;
+    }
+    
+    .challenges-section {
+        margin-bottom: 3rem;
+    }
+    
+    .challenges-section h2 {
+        color: #228B22;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+    
+    .challenges-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .challenge-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .challenge-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .challenge-points {
+        background-color: #FFD700;
+        color: #2d4d2d;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+    
+    .complete-btn {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 10px;
+        background: #228B22;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .quick-links h2 {
+        color: #228B22;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+    
+    .links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .link-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s;
+        text-align: center;
+    }
+    
+    .link-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .link-card i {
+        font-size: 2rem;
+        color: #228B22;
+        margin-bottom: 1rem;
+    }
+    
+    .link-card h3 {
+        color: #228B22;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+<script>
+    // Add challenge completion
+    document.querySelectorAll('.complete-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-check"></i> Completed';
+            this.disabled = true;
+            this.style.backgroundColor = '#ccc';
+            alert('Challenge completed! Points added!');
+        });
+    });
+</script>
+{% endblock %}

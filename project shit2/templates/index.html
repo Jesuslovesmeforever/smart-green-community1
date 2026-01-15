@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Green Community{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Join the Smart Green Community</h1>
+        <p>Together, we can build a sustainable future. Track your impact, learn eco-friendly habits, and connect with neighbors.</p>
+        <button class="btn-hero" onclick="scrollToCalculator()">
+            <i class="fas fa-calculator"></i> Calculate Your Footprint
+        </button>
+    </div>
+</section>
+
+<!-- Carbon Calculator -->
+<section id="calculator" class="section">
+    <h2><i class="fas fa-calculator"></i> Carbon Footprint Calculator</h2>
+    
+    <div class="calculator-box">
+        <div class="input-group">
+            <label for="electricity">Monthly Electricity (kWh):</label>
+            <input type="number" id="electricity" placeholder="e.g., 300" min="0">
+        </div>
+        
+        <div class="input-group">
+            <label for="car">Weekly Car Distance (km):</label>
+            <input type="number" id="car" placeholder="e.g., 100" min="0">
+        </div>
+        
+        <div class="input-group">
+            <label for="diet">Your Diet:</label>
+            <select id="diet">
+                <option value="vegan">Vegan</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="meat-light">Meat (Light)</option>
+                <option value="meat-heavy">Meat (Heavy)</option>
+            </select>
+        </div>
+        
+        <!-- Updated onclick -->
+        <button class="btn-calculate" onclick="calculateCarbon()">
+            Calculate My Impact
+        </button>
+        
+        <div id="result" class="result-box" style="display:none;"></div>
+    </div>
+</section>
+
+<!-- Recycling Guide -->
+<section id="guide" class="section guide-section">
+    <h2><i class="fas fa-recycle"></i> Recycling Guide</h2>
+    <p>Search how to dispose of common items:</p>
+    
+    <input type="text" id="searchItem" class="search-box" 
+           placeholder="🔍 Type item name (plastic, glass, batteries...)" 
+           onkeyup="searchItems()">
+    
+    <div class="items-grid" id="itemsGrid"></div>
+</section>
+
+<!-- Community Tips -->
+<section id="community" class="section">
+    <h2><i class="fas fa-users"></i> Community Tips</h2>
+    <div class="tips-container">
+        <div class="tip-card">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>Use Reusable Bags</h3>
+            <p>Bring your own bags when shopping to reduce plastic waste.</p>
+        </div>
+        
+        <div class="tip-card">
+            <i class="fas fa-bicycle"></i>
+            <h3>Bike or Walk</h3>
+            <p>Short trips? Try walking or cycling instead of driving.</p>
+        </div>
+        
+        <div class="tip-card">
+            <i class="fas fa-tint"></i>
+            <h3>Save Water</h3>
+            <p>Take shorter showers and fix leaky faucets promptly.</p>
+        </div>
+        
+        <div class="tip-card">
+            <i class="fas fa-seedling"></i>
+            <h3>Plant Something</h3>
+            <p>Even a small herb garden helps the environment.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mm.js') }}"></script>
+{% endblock %}

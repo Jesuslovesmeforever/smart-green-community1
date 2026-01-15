@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Green Community{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mm.css') }}?v=999.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (FROM ORIGINAL) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> GreenCommunity
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}#home">Home</a>
+                <a href="{{ url_for('index') }}#calculator">Calculator</a>
+                <a href="{{ url_for('index') }}#guide">Recycling Guide</a>
+                <a href="{{ url_for('index') }}#community">Community</a> 
+                
+                {% if 'user_id' in session %}
+                    <span class="user-info">
+                        <i class="fas fa-user"></i> {{ session.username }}
+                    </span>
+                    <a href="{{ url_for('dashboard') }}" class="btn-login">Dashboard</a>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-login">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content (DIFFERENT FOR EACH PAGE) -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer (FROM ORIGINAL) -->
+    <footer>
+        <p>🌍 Smart Green Community &copy; 2026 | Made with ❤️ for our planet</p>
+        <div class="footer-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='mm.js') }}?v=999.0"></script>
+</body>
+</html>
